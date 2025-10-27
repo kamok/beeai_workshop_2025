@@ -54,23 +54,21 @@ Basic Rules:
 memory = UnconstrainedMemory()
 think_tool = ThinkTool()
 search_tool = DuckDuckGoSearchTool()
-llm=ChatModel.from_name("ollama:granite4:tiny-h", ChatModelParameters(temperature=0))
+llm = ChatModel.from_name("ollama:granite4:tiny-h", ChatModelParameters(temperature=0))
 
 agent = RequirementAgent(
     llm=llm,
-    instructions= instruct_prompt,
-    memory = memory,
-    tools=[ThinkTool(), DuckDuckGoSearchTool()],
-    requirements=[
-    ]
+    instructions=instruct_prompt,
+    memory=memory,
+    tools=[think_tool, search_tool],
+    requirements=[]
 )
-
-question = "I'm planning on meeting the Moderna rep at the next conference. Give me a one pager and remind me where we left off on previous internal discussions."
-response = await agent.run(question, max_retries_per_step=3, total_max_retries=25)
-print(response.last_message.text)
 
 async def main():
     print('Agent setup complete.')
+    question = "I'm planning on meeting the Moderna rep at the next conference. Give me a one pager and remind me where we left off on previous internal discussions."
+    response = await agent.run(question, max_retries_per_step=3, total_max_retries=25)
+    print(response.last_message.text)
 
 if __name__ == "__main__":
     asyncio.run(main())
