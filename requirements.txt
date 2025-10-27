@@ -1,0 +1,15 @@
+arize-phoenix
+s3fs
+fsspec==2025.3.0
+gcsfs
+nest_asyncio
+jedi
+markdown
+openinference-instrumentation-beeai
+beeai-framework[duckduckgo,wikipedia]==0.1.53
+langchain
+langchain_community
+wikipedia
+unstructured
+requests==2.32.4
+python-dotenv
