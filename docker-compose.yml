@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  ollama:
+    build:
+      context: .
+      dockerfile: Dockerfile.ollama
+    ports:
+      - "11434:11434"
+
+  beeai_agent:
+    build:
+      context: .
+    depends_on:
+      - ollama
+    environment:
+      - ENV_FILE=.env

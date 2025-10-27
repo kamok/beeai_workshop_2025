@@ -23,3 +23,7 @@ This project demonstrates how to create a conference prep agent using the BeeAI 
 
 ## Notes
 - Ensure you have the necessary API keys and environment variables set in a `.env` file.
+
+Requirements
+- python
+- ollama
